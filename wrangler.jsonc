@@ -5,6 +5,8 @@
   "name": "my-squeeze-web",
   "compatibility_date": "2026-11-01",
   "main": ".output/server/index.mjs",
+  // Serve PR Preview URLs at <name>-my-squeeze-web.<subdomain>.workers.dev.
+  "preview_urls": true,
   "assets": {
     "directory": ".output/public",
     "binding": "ASSETS"

@@ -54,7 +54,8 @@ jobs:
           set -o pipefail
           output="$(npx wrangler preview --name "pr-${{ github.event.pull_request.number }}" --json)"
           printf '%s\n' "$output"
-          preview_url="$(printf '%s' "$output" | jq -er '.preview.urls[0]')"
+          # Wrangler prints asset-upload progress before the JSON; skip to it.
+          preview_url="$(printf '%s' "$output" | awk '/^[[:space:]]*\{/{json=1} json' | jq -er '.preview.urls[0]')"
           echo "preview_url=$preview_url" >> "$GITHUB_OUTPUT"
       - name: Comment Preview URL
         run: |
