@@ -27,16 +27,16 @@ const navItems = computed(() => [
       <slot />
     </main>
 
-    <nav class="btm-nav btm-nav-md bg-base-100 pb-[env(safe-area-inset-bottom)]">
+    <nav class="dock dock-md">
       <NuxtLink
         v-for="item in navItems"
         :key="item.to"
         :to="item.to"
         class="text-xs"
-        :class="{ 'text-primary': route.path === item.to }"
+        :class="{ 'dock-active text-primary': route.path === item.to }"
       >
         <span class="text-lg">{{ item.icon }}</span>
-        <span class="btm-nav-label">{{ item.label }}</span>
+        <span class="dock-label">{{ item.label }}</span>
       </NuxtLink>
     </nav>
   </div>

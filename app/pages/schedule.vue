@@ -71,7 +71,7 @@ async function save() {
             <input
               :model-value="time"
               type="time"
-              class="input input-bordered flex-1"
+              class="input flex-1"
               @update:model-value="times[i] = $event"
             >
             <button class="btn btn-ghost btn-sm text-error" @click="removeTime(i)">✕</button>
@@ -83,26 +83,26 @@ async function save() {
 
         <div class="divider my-1">Exercise</div>
 
-        <label class="form-control">
-          <span class="label-text mb-1">Squeeze: {{ squeezeSeconds }}s</span>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Squeeze: {{ squeezeSeconds }}s</legend>
           <input v-model.number="squeezeSeconds" type="range" min="2" max="60" class="range range-primary">
-        </label>
-        <label class="form-control">
-          <span class="label-text mb-1">Relax between reps: {{ relaxSeconds }}s</span>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Relax between reps: {{ relaxSeconds }}s</legend>
           <input v-model.number="relaxSeconds" type="range" min="2" max="60" class="range range-primary">
-        </label>
-        <label class="form-control">
-          <span class="label-text mb-1">Reps per set: {{ reps }}</span>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Reps per set: {{ reps }}</legend>
           <input v-model.number="reps" type="range" min="1" max="50" class="range range-primary">
-        </label>
-        <label class="form-control">
-          <span class="label-text mb-1">Sets: {{ sets }}</span>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Sets: {{ sets }}</legend>
           <input v-model.number="sets" type="range" min="1" max="10" class="range range-primary">
-        </label>
-        <label class="form-control">
-          <span class="label-text mb-1">Rest between sets: {{ restSeconds }}s</span>
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Rest between sets: {{ restSeconds }}s</legend>
           <input v-model.number="restSeconds" type="range" min="5" max="300" class="range range-primary">
-        </label>
+        </fieldset>
 
         <div v-if="saved" class="alert alert-success text-sm">Schedule saved!</div>
         <div v-if="error" class="alert alert-error text-sm">{{ error }}</div>

@@ -31,33 +31,33 @@ async function submit() {
     <h1 class="text-3xl font-bold">Create your account</h1>
 
     <form class="flex flex-col gap-4" @submit.prevent="submit">
-      <label class="form-control">
-        <span class="label-text mb-1">Name</span>
-        <input v-model="name" type="text" autocomplete="name" required class="input input-bordered" placeholder="Your name">
-      </label>
-      <label class="form-control">
-        <span class="label-text mb-1">Email</span>
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Name</legend>
+        <input v-model="name" type="text" autocomplete="name" required class="input" placeholder="Your name">
+      </fieldset>
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Email</legend>
         <input
           v-model="email"
           type="email"
           autocomplete="email"
           required
-          class="input input-bordered"
+          class="input"
           placeholder="you@example.com"
         >
-      </label>
-      <label class="form-control">
-        <span class="label-text mb-1">Password</span>
+      </fieldset>
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Password</legend>
         <input
           v-model="password"
           type="password"
           autocomplete="new-password"
           required
           minlength="8"
-          class="input input-bordered"
+          class="input"
           placeholder="At least 8 characters"
         >
-      </label>
+      </fieldset>
 
       <div v-if="error" class="alert alert-error text-sm">{{ error }}</div>
 

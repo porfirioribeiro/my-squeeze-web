@@ -13,15 +13,15 @@
     "db:migrate": "wrangler d1 migrations apply squeeze-db --remote"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "daisyui": "^5.8.3",
     "nuxt": "^4.7.0",
+    "tailwindcss": "^4.3.5",
     "vue": "^3.5.0",
     "vue-router": "^4.5.0"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "daisyui": "^5.8.3",
     "nitro-cloudflare-dev": "^0.2.2",
-    "tailwindcss": "^4.3.5",
     "typescript": "^5.9.0",
     "vue-tsc": "^3.3.14",
     "wrangler": "^4.169.0"

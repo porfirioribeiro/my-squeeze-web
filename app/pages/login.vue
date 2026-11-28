@@ -30,28 +30,28 @@ async function submit() {
     <h1 class="text-3xl font-bold">Welcome back</h1>
 
     <form class="flex flex-col gap-4" @submit.prevent="submit">
-      <label class="form-control">
-        <span class="label-text mb-1">Email</span>
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Email</legend>
         <input
           v-model="email"
           type="email"
           autocomplete="email"
           required
-          class="input input-bordered"
+          class="input"
           placeholder="you@example.com"
         >
-      </label>
-      <label class="form-control">
-        <span class="label-text mb-1">Password</span>
+      </fieldset>
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Password</legend>
         <input
           v-model="password"
           type="password"
           autocomplete="current-password"
           required
-          class="input input-bordered"
+          class="input"
           placeholder="••••••••"
         >
-      </label>
+      </fieldset>
 
       <div v-if="error" class="alert alert-error text-sm">{{ error }}</div>
 
