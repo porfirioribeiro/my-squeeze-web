@@ -76,4 +76,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx wrangler preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation
+      - name: Delete Preview
+        # Non-blocking: preview deletion currently 403s with the CI token
+        # (create works, delete does not - open beta asymmetry). Stale
+        # previews are garbage-collected at the 100-preview limit anyway.
+        continue-on-error: true
+        run: npx wrangler preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation
