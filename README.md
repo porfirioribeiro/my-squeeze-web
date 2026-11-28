@@ -1,0 +1,41 @@
+# Squeeze 💪
+
+Guided Kegel squeeze exercises with a daily schedule, built mobile-first.
+
+Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailwind CSS 4](https://tailwindcss.com), and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) with a [D1](https://developers.cloudflare.com/d1/) database.
+
+## Features
+
+- **Email/password auth** — PBKDF2-hashed passwords (Web Crypto), D1-backed sessions, httpOnly cookies. No third-party auth dependency.
+- **Daily schedule** — multiple sessions per day with configurable times, squeeze/relax durations, reps and sets.
+- **Guided exercise** — a big-timer player that walks you through squeezes, relaxes, sets and rests, and logs what you completed.
+- **History & streaks** — every session is stored in D1 and shown with stats.
+
+## Local development
+
+```bash
+npm install
+npm run db:migrate:local   # apply D1 migrations to the local dev database
+npm run dev                # http://localhost:3000
+```
+
+Local Cloudflare bindings (D1) are emulated by [`nitro-cloudflare-dev`](https://www.npmjs.com/package/nitro-cloudflare-dev) via the Wrangler platform proxy, using the bindings in `wrangler.jsonc`.
+
+## Deployment
+
+```bash
+npm run db:migrate   # apply migrations to the remote D1 database (first deploy auto-provisions it)
+npm run deploy       # nuxt build + wrangler deploy
+```
+
+The app deploys to the custom domain `squeeze.porfirio.dev` (see `routes` in `wrangler.jsonc`). On the first `wrangler deploy`, the `squeeze-db` D1 database is automatically provisioned (wrangler ≥ 4.45).
+
+`CLOUDFLARE_API_TOKEN` (or `wrangler login`) is required for remote migrations and deploys.
+
+## Project structure
+
+- `app/` — Nuxt 4 app directory (pages, layouts, composables, middleware)
+- `server/api/` — API routes (`auth`, `schedule`, `exercise-logs`)
+- `server/database/migrations/` — D1 migrations
+- `server/utils/` — D1 access + auth helpers
+- `wrangler.jsonc` — Cloudflare Workers config (D1 binding, custom domain)

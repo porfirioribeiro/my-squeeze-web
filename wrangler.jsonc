@@ -1,0 +1,26 @@
+{
+  // Cloudflare Workers config. The squeeze-db D1 database exists in the
+  // porfirio.dev Cloudflare account.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-squeeze-web",
+  "compatibility_date": "2026-11-01",
+  "main": ".output/server/index.mjs",
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "squeeze-db",
+      "database_id": "bf7a728d-2b5c-4214-bb1a-4577b67fb4ee",
+      "migrations_dir": "server/database/migrations"
+    }
+  ],
+  "routes": [
+    { "pattern": "squeeze.porfirio.dev", "custom_domain": true }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
