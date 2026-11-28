@@ -18,9 +18,7 @@
     }
   ],
   "routes": [
-    { "pattern": "squeeze.porfirio.dev", "custom_domain": true },
-    // Preview-only domain: pr-<number>.preview.porfirio.dev for PR previews.
-    { "pattern": "preview.porfirio.dev", "custom_domain": true, "enabled": false, "previews_enabled": true }
+    { "pattern": "squeeze.porfirio.dev", "custom_domain": true }
   ],
   // Previews do not inherit production settings. PR previews get an
   // isolated D1 database so they never touch production data.
