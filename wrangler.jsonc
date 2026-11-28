@@ -18,8 +18,22 @@
     }
   ],
   "routes": [
-    { "pattern": "squeeze.porfirio.dev", "custom_domain": true }
+    { "pattern": "squeeze.porfirio.dev", "custom_domain": true },
+    // Preview-only domain: pr-<number>.preview.porfirio.dev for PR previews.
+    { "pattern": "preview.porfirio.dev", "custom_domain": true, "enabled": false, "previews_enabled": true }
   ],
+  // Previews do not inherit production settings. PR previews get an
+  // isolated D1 database so they never touch production data.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "squeeze-db-preview",
+        "database_id": "2fd4abf9-eb2e-44a9-bf06-340c3db6ee6f",
+        "migrations_dir": "server/database/migrations"
+      }
+    ]
+  },
   "observability": {
     "enabled": true
   }

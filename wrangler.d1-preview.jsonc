@@ -1,0 +1,15 @@
+{
+  // D1-only config used by CI to run migrations against the PR preview
+  // database (wrangler d1 migrations apply does not read the `previews`
+  // block of wrangler.jsonc).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-squeeze-web",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "squeeze-db-preview",
+      "database_id": "2fd4abf9-eb2e-44a9-bf06-340c3db6ee6f",
+      "migrations_dir": "server/database/migrations"
+    }
+  ]
+}
