@@ -1,0 +1,4 @@
+{
+  "$schema": "node_modules/nuxt/schema.json",
+  "extends": "./.nuxt/tsconfig.json"
+}
