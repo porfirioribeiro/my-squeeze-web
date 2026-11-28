@@ -2,6 +2,8 @@
 
 Guided Kegel squeeze exercises with a daily schedule, built mobile-first.
 
+**Live at <https://squeeze.porfirio.dev>**
+
 Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailwind CSS 4](https://tailwindcss.com), and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) with a [D1](https://developers.cloudflare.com/d1/) database.
 
 ## Features
@@ -23,14 +25,17 @@ Local Cloudflare bindings (D1) are emulated by [`nitro-cloudflare-dev`](https://
 
 ## Deployment
 
+Deploys are handled by [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) (the Cloudflare GitHub integration):
+
+- Pushes to `main` build and deploy to production at [squeeze.porfirio.dev](https://squeeze.porfirio.dev). D1 migrations run as part of the deploy command.
+- Pull requests get a [Preview](https://developers.cloudflare.com/workers/previews/) with an isolated D1 database (`squeeze-db-preview`), and the preview URL is posted as a comment on the PR automatically.
+
+Manual deploys from a machine with `CLOUDFLARE_API_TOKEN` (or `wrangler login`) are still possible:
+
 ```bash
-npm run db:migrate   # apply migrations to the remote D1 database (first deploy auto-provisions it)
+npm run db:migrate   # apply migrations to the remote D1 database
 npm run deploy       # nuxt build + wrangler deploy
 ```
-
-The app deploys to the custom domain `squeeze.porfirio.dev` (see `routes` in `wrangler.jsonc`). On the first `wrangler deploy`, the `squeeze-db` D1 database is automatically provisioned (wrangler ≥ 4.45).
-
-`CLOUDFLARE_API_TOKEN` (or `wrangler login`) is required for remote migrations and deploys.
 
 ## Project structure
 
