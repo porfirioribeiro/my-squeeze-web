@@ -12,12 +12,17 @@ export default defineEventHandler(async (event) => {
     )
     .bind(user.id)
     .all<{
-      id: number, started_at: string, duration_seconds: number, reps_done: number,
-      sets_done: number, squeeze_seconds: number, relax_seconds: number,
+      id: number
+      started_at: string
+      duration_seconds: number
+      reps_done: number
+      sets_done: number
+      squeeze_seconds: number
+      relax_seconds: number
     }>()
 
   return {
-    logs: (rows.results ?? []).map(r => ({
+    logs: (rows.results ?? []).map((r) => ({
       id: r.id,
       startedAt: r.started_at,
       durationSeconds: r.duration_seconds,

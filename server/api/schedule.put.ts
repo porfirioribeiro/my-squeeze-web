@@ -2,11 +2,18 @@ export default defineEventHandler(async (event) => {
   const db = useDB(event)
   const user = await requireUser(db, event)
   const body = await readBody<{
-    times?: string[], squeezeSeconds?: number, relaxSeconds?: number,
-    reps?: number, sets?: number, restSeconds?: number,
+    times?: string[]
+    squeezeSeconds?: number
+    relaxSeconds?: number
+    reps?: number
+    sets?: number
+    restSeconds?: number
   }>(event)
 
-  const times = (body.times ?? []).filter(t => /^([01]\d|2[0-3]):[0-5]\d$/.test(t)).slice(0, 12).sort()
+  const times = (body.times ?? [])
+    .filter((t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t))
+    .slice(0, 12)
+    .sort()
   const clamp = (v: number | undefined, min: number, max: number, dflt: number) =>
     Math.min(max, Math.max(min, Number.isFinite(v) ? Math.round(v as number) : dflt))
 
@@ -33,8 +40,13 @@ export default defineEventHandler(async (event) => {
          updated_at = excluded.updated_at`,
     )
     .bind(
-      user.id, JSON.stringify(schedule.times), schedule.squeezeSeconds, schedule.relaxSeconds,
-      schedule.reps, schedule.sets, schedule.restSeconds,
+      user.id,
+      JSON.stringify(schedule.times),
+      schedule.squeezeSeconds,
+      schedule.relaxSeconds,
+      schedule.reps,
+      schedule.sets,
+      schedule.restSeconds,
     )
     .run()
 

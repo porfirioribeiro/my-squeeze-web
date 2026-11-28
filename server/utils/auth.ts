@@ -28,7 +28,12 @@ async function pbkdf2(password: string, salt: Uint8Array): Promise<ArrayBuffer> 
     ['deriveBits'],
   )
   return crypto.subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt: salt as unknown as BufferSource, iterations: ITERATIONS },
+    {
+      name: 'PBKDF2',
+      hash: 'SHA-256',
+      salt: salt as unknown as BufferSource,
+      iterations: ITERATIONS,
+    },
     material,
     KEY_LENGTH * 8,
   )
@@ -42,11 +47,11 @@ function timingSafeEqual(a: string, b: string): boolean {
 }
 
 function toHex(bytes: ArrayBuffer | Uint8Array): string {
-  return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('')
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
 
 function fromHex(hex: string): Uint8Array {
-  return new Uint8Array(hex.match(/.{2}/g)!.map(h => Number.parseInt(h, 16)))
+  return new Uint8Array(hex.match(/.{2}/g)!.map((h) => Number.parseInt(h, 16)))
 }
 
 export async function createSession(db: D1Database, userId: string): Promise<string> {
@@ -83,7 +88,7 @@ export async function getSessionUser(db: D1Database, event: H3Event) {
        WHERE s.token = ? AND s.expires_at > ?`,
     )
     .bind(token, new Date().toISOString())
-    .first<{ id: string, email: string, name: string }>()
+    .first<{ id: string; email: string; name: string }>()
   return row ?? null
 }
 

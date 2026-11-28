@@ -9,7 +9,12 @@ export default defineEventHandler(async (event) => {
     )
     .bind(user.id)
     .first<{
-      times: string, squeeze_seconds: number, relax_seconds: number, reps: number, sets: number, rest_seconds: number
+      times: string
+      squeeze_seconds: number
+      relax_seconds: number
+      reps: number
+      sets: number
+      rest_seconds: number
     }>()
 
   if (!row) {
@@ -28,5 +33,12 @@ export default defineEventHandler(async (event) => {
 })
 
 function defaultSchedule() {
-  return { times: ['08:00', '14:00', '20:00'], squeezeSeconds: 5, relaxSeconds: 5, reps: 10, sets: 3, restSeconds: 30 }
+  return {
+    times: ['08:00', '14:00', '20:00'],
+    squeezeSeconds: 5,
+    relaxSeconds: 5,
+    reps: 10,
+    sets: 3,
+    restSeconds: 30,
+  }
 }

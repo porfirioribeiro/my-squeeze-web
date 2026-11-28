@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  const body = await readBody<{ email?: string, password?: string }>(event)
+  const body = await readBody<{ email?: string; password?: string }>(event)
   const email = body.email?.trim().toLowerCase()
   const password = body.password ?? ''
 
@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
   const user = await db
     .prepare('SELECT id, email, name, password_hash FROM users WHERE email = ?')
     .bind(email)
-    .first<{ id: string, email: string, name: string, password_hash: string }>()
+    .first<{ id: string; email: string; name: string; password_hash: string }>()
 
   if (!user || !(await verifyPassword(password, user.password_hash))) {
     throw createError({ statusCode: 401, statusMessage: 'Invalid email or password' })

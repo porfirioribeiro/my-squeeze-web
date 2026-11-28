@@ -6,6 +6,8 @@ Guided Kegel squeeze exercises with a daily schedule, built mobile-first.
 
 Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailwind CSS 4](https://tailwindcss.com), and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) with a [D1](https://developers.cloudflare.com/d1/) database.
 
+The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidzero-dev/vite-plus-core` (Rolldown-powered Vite 8), so Nuxt dev/build run on the Vite+ core, and linting/formatting/testing go through the single `vp` CLI (Oxlint, Oxfmt, Vitest) configured in `vite.config.ts`. No ESLint or Prettier.
+
 ## Features
 
 - **Email/password auth** — PBKDF2-hashed passwords (Web Crypto), D1-backed sessions, httpOnly cookies. No third-party auth dependency.
@@ -19,6 +21,11 @@ Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailw
 npm install
 npm run db:migrate:local   # apply D1 migrations to the local dev database
 npm run dev                # http://localhost:3000
+npm run check              # vp check: Oxfmt + Oxlint in one command
+npm run lint               # vp lint (Oxlint); lint:fix autofixes
+npm run fmt                # vp fmt (Oxfmt); fmt:check verifies
+npm run test               # vp test (Vitest)
+npm run typecheck          # vue-tsc via nuxt typecheck
 ```
 
 Local Cloudflare bindings (D1) are emulated by [`nitro-cloudflare-dev`](https://www.npmjs.com/package/nitro-cloudflare-dev) via the Wrangler platform proxy, using the bindings in `wrangler.jsonc`.
@@ -43,4 +50,5 @@ npm run deploy       # nuxt build + wrangler deploy
 - `server/api/` — API routes (`auth`, `schedule`, `exercise-logs`)
 - `server/database/migrations/` — D1 migrations
 - `server/utils/` — D1 access + auth helpers
+- `vite.config.ts` — Vite+ config (`lint`/`fmt`/`staged` blocks for `vp`)
 - `wrangler.jsonc` — Cloudflare Workers config (D1 binding, custom domain)

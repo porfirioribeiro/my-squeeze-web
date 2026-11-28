@@ -15,11 +15,9 @@ async function submit() {
       body: { email: email.value, password: password.value },
     })
     await navigateTo('/today', { replace: true })
-  }
-  catch (e: any) {
+  } catch (e: any) {
     error.value = e?.statusMessage || e?.data?.statusMessage || 'Login failed'
-  }
-  finally {
+  } finally {
     loading.value = false
   }
 }
@@ -39,7 +37,7 @@ async function submit() {
           required
           class="input"
           placeholder="you@example.com"
-        >
+        />
       </fieldset>
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Password</legend>
@@ -50,7 +48,7 @@ async function submit() {
           required
           class="input"
           placeholder="••••••••"
-        >
+        />
       </fieldset>
 
       <div v-if="error" class="alert alert-error text-sm">{{ error }}</div>

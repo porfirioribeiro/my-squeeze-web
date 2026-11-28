@@ -16,11 +16,9 @@ async function submit() {
       body: { name: name.value, email: email.value, password: password.value },
     })
     await navigateTo('/today', { replace: true })
-  }
-  catch (e: any) {
+  } catch (e: any) {
     error.value = e?.statusMessage || e?.data?.statusMessage || 'Registration failed'
-  }
-  finally {
+  } finally {
     loading.value = false
   }
 }
@@ -33,7 +31,14 @@ async function submit() {
     <form class="flex flex-col gap-4" @submit.prevent="submit">
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Name</legend>
-        <input v-model="name" type="text" autocomplete="name" required class="input" placeholder="Your name">
+        <input
+          v-model="name"
+          type="text"
+          autocomplete="name"
+          required
+          class="input"
+          placeholder="Your name"
+        />
       </fieldset>
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Email</legend>
@@ -44,7 +49,7 @@ async function submit() {
           required
           class="input"
           placeholder="you@example.com"
-        >
+        />
       </fieldset>
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Password</legend>
@@ -56,7 +61,7 @@ async function submit() {
           minlength="8"
           class="input"
           placeholder="At least 8 characters"
-        >
+        />
       </fieldset>
 
       <div v-if="error" class="alert alert-error text-sm">{{ error }}</div>

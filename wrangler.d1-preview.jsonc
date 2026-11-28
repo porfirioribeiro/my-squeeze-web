@@ -9,7 +9,7 @@
       "binding": "DB",
       "database_name": "squeeze-db-preview",
       "database_id": "2fd4abf9-eb2e-44a9-bf06-340c3db6ee6f",
-      "migrations_dir": "server/database/migrations"
-    }
-  ]
+      "migrations_dir": "server/database/migrations",
+    },
+  ],
 }
