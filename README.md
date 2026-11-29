@@ -6,7 +6,7 @@ Guided Kegel squeeze exercises with a daily schedule, built mobile-first.
 
 Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailwind CSS 4](https://tailwindcss.com), and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) with a [D1](https://developers.cloudflare.com/d1/) database.
 
-The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidzero-dev/vite-plus-core` (Rolldown-powered Vite 8), so Nuxt dev/build run on the Vite+ core, and linting/formatting/testing go through the single `vp` CLI (Oxlint, Oxfmt, Vitest) configured in `vite.config.ts`. No ESLint or Prettier.
+The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidzero-dev/vite-plus-core` (Rolldown-powered Vite 8) in `pnpm-workspace.yaml`, so Nuxt dev/build run on the Vite+ core, and linting/formatting/testing go through the single `vp` CLI (Oxlint, Oxfmt, Vitest) configured in `vite.config.ts`. No ESLint or Prettier. Packages are managed with [pnpm](https://pnpm.io) (pinned via the `packageManager` field + Corepack): `vp install` wraps `pnpm install`, and scripts run via `vpr <script>` (`vp run`) with caching.
 
 ## Features
 
@@ -18,14 +18,15 @@ The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidze
 ## Local development
 
 ```bash
-npm install
-npm run db:migrate:local   # apply D1 migrations to the local dev database
-npm run dev                # http://localhost:3000
-npm run check              # vp check: Oxfmt + Oxlint in one command
-npm run lint               # vp lint (Oxlint); lint:fix autofixes
-npm run fmt                # vp fmt (Oxfmt); fmt:check verifies
-npm run test               # vp test (Vitest)
-npm run typecheck          # vue-tsc via nuxt typecheck
+corepack enable            # once per machine: activates the pinned pnpm
+vp install                 # wraps `pnpm install`
+vpr db:migrate:local       # apply D1 migrations to the local dev database (vpr = vp run)
+vpr dev                    # http://localhost:3000
+vpr check                  # vp check: Oxfmt + Oxlint in one command
+vpr lint                   # vp lint (Oxlint); vpr lint:fix autofixes
+vpr fmt                    # vp fmt (Oxfmt); vpr fmt:check verifies
+vpr test                   # vp test (Vitest)
+vpr typecheck              # vue-tsc via nuxt typecheck
 ```
 
 Local Cloudflare bindings (D1) are emulated by [`nitro-cloudflare-dev`](https://www.npmjs.com/package/nitro-cloudflare-dev) via the Wrangler platform proxy, using the bindings in `wrangler.jsonc`.
@@ -40,8 +41,8 @@ Deploys are handled by [Workers Builds](https://developers.cloudflare.com/worker
 Manual deploys from a machine with `CLOUDFLARE_API_TOKEN` (or `wrangler login`) are still possible:
 
 ```bash
-npm run db:migrate   # apply migrations to the remote D1 database
-npm run deploy       # nuxt build + wrangler deploy
+vpr db:migrate   # apply migrations to the remote D1 database
+vpr deploy       # nuxt build + wrangler deploy
 ```
 
 ## Project structure
@@ -51,4 +52,5 @@ npm run deploy       # nuxt build + wrangler deploy
 - `server/database/migrations/` — D1 migrations
 - `server/utils/` — D1 access + auth helpers
 - `vite.config.ts` — Vite+ config (`lint`/`fmt`/`staged` blocks for `vp`)
+- `pnpm-workspace.yaml` — pnpm config: `vite` override to the Vite+ core, `allowBuilds`
 - `wrangler.jsonc` — Cloudflare Workers config (D1 binding, custom domain)
