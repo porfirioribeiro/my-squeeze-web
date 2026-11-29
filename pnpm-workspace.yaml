@@ -4,3 +4,6 @@ overrides:
 allowBuilds:
   esbuild: true
   workerd: true
+
+runtimeOnFail: ignore
+pmOnFail: ignore
