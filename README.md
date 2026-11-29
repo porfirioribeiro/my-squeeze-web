@@ -6,7 +6,7 @@ Guided Kegel squeeze exercises with a daily schedule, built mobile-first.
 
 Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailwind CSS 4](https://tailwindcss.com), and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) with a [D1](https://developers.cloudflare.com/d1/) database.
 
-The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidzero-dev/vite-plus-core` (Rolldown-powered Vite 8) in `pnpm-workspace.yaml`, so Nuxt dev/build run on the Vite+ core, and linting/formatting/testing go through the single `vp` CLI (Oxlint, Oxfmt, Vitest) configured in `vite.config.ts`. No ESLint or Prettier. Packages are managed with [pnpm](https://pnpm.io) (pinned via the `packageManager` field + Corepack): `vp install` wraps `pnpm install`, and scripts run via `vpr <script>` (`vp run`) with caching. The Node.js version is pinned in `.nvmrc` (Node 22): locally the global Vite+ CLI manages it (`vp env` shims read `.nvmrc` and auto-install the version; change it with `vp env pin --target nvmrc <version>`), and Cloudflare Workers Builds reads `.nvmrc` automatically, so local and CI builds use the same Node major.
+The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidzero-dev/vite-plus-core` (Rolldown-powered Vite 8) in `pnpm-workspace.yaml`, so Nuxt dev/build run on the Vite+ core, and linting/formatting/testing go through the single `vp` CLI (Oxlint, Oxfmt, Vitest) configured in `vite.config.ts`. No ESLint or Prettier. Packages are managed with [pnpm](https://pnpm.io) (pinned via the `packageManager` field + Corepack): `vp install` wraps `pnpm install`, and scripts run via `vpr <script>` (`vp run`) with caching. The Node.js version is pinned in `.nvmrc` to `24.22.1` — the LTS version Cloudflare's Workers Builds image ships by default (it preinstalls 22.23.4 and 24.22.1). Locally the global Vite+ CLI manages it (`vp env` shims read `.nvmrc` and auto-install the version; change it with `vp env pin --target nvmrc <version>`), and Workers Builds reads `.nvmrc` automatically, so local and CI builds use the exact same Node version.
 
 ## Features
 
@@ -52,6 +52,6 @@ vpr deploy       # nuxt build + wrangler deploy
 - `server/database/migrations/` — D1 migrations
 - `server/utils/` — D1 access + auth helpers
 - `vite.config.ts` — Vite+ config (`lint`/`fmt`/`staged` blocks for `vp`)
-- `.nvmrc` — Node.js version pin (read by `vp env` and by Cloudflare Workers Builds)
+- `.nvmrc` — Node.js 24.22.1 pin (read by `vp env` and by Cloudflare Workers Builds)
 - `pnpm-workspace.yaml` — pnpm config: `vite` override to the Vite+ core, `allowBuilds`, `runtimeOnFail`/`pmOnFail`
 - `wrangler.jsonc` — Cloudflare Workers config (D1 binding, custom domain)
