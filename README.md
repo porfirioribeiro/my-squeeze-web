@@ -6,7 +6,7 @@ Guided Kegel squeeze exercises with a daily schedule, built mobile-first.
 
 Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailwind CSS 4](https://tailwindcss.com), and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) with a [D1](https://developers.cloudflare.com/d1/) database.
 
-The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidzero-dev/vite-plus-core` (Rolldown-powered Vite 8) in `pnpm-workspace.yaml`, so Nuxt dev/build run on the Vite+ core, and linting/formatting/testing go through the single `vp` CLI (Oxlint, Oxfmt, Vitest) configured in `vite.config.ts`. No ESLint or Prettier. Packages are managed with [pnpm](https://pnpm.io) (pinned via the `packageManager` field + Corepack): `vp install` wraps `pnpm install`, and scripts run via `vpr <script>` (`vp run`) with caching. The Node.js version is pinned in `.nvmrc` to `24.22.1` — the LTS version Cloudflare's Workers Builds image ships by default (it preinstalls 22.23.4 and 24.22.1). Locally the global Vite+ CLI manages it (`vp env` shims read `.nvmrc` and auto-install the version; change it with `vp env pin --target nvmrc <version>`), and Workers Builds reads `.nvmrc` automatically, so local and CI builds use the exact same Node version.
+The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidzero-dev/vite-plus-core` (Rolldown-powered Vite 8) in `pnpm-workspace.yaml`, so Nuxt dev/build run on the Vite+ core, and linting/formatting go through `vp check` (Oxfmt + Oxlint in one) and testing through `vp test` (Vitest), configured in `vite.config.ts`. No ESLint or Prettier. Packages are managed with [pnpm](https://pnpm.io) (pinned via the `packageManager` field + Corepack): `vp install` wraps `pnpm install`, and scripts run via `vpr <script>` (`vp run`) with caching. The Node.js version is pinned in `.nvmrc` to `24.22.1` — the LTS version Cloudflare's Workers Builds image ships by default (it preinstalls 22.23.4 and 24.22.1). Locally the global Vite+ CLI manages it (`vp env` shims read `.nvmrc` and auto-install the version; change it with `vp env pin --target nvmrc <version>`), and Workers Builds reads `.nvmrc` automatically, so local and CI builds use the exact same Node version.
 
 ## Features
 
@@ -23,8 +23,7 @@ vp install                 # wraps `pnpm install`
 vpr db:migrate:local       # apply D1 migrations to the local dev database (vpr = vp run)
 vpr dev                    # http://localhost:3000
 vpr check                  # vp check: Oxfmt + Oxlint in one command
-vpr lint                   # vp lint (Oxlint); vpr lint:fix autofixes
-vpr fmt                    # vp fmt (Oxfmt); vpr fmt:check verifies
+vpr check:fix              # vp check --fix: format + lint autofix
 vpr test                   # vp test (Vitest)
 vpr typecheck              # vue-tsc via nuxt typecheck
 ```
