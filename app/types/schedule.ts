@@ -1,10 +1,19 @@
-export interface Schedule {
-  times: string[]
+export interface LongExercise {
+  reps: number
   squeezeSeconds: number
   relaxSeconds: number
-  reps: number
   sets: number
   restSeconds: number
+}
+
+export interface ShortExercise {
+  reps: number
+}
+
+export interface Schedule {
+  times: string[]
+  long: LongExercise
+  short: ShortExercise
 }
 
 export interface ExerciseLog {

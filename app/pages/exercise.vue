@@ -6,7 +6,9 @@ definePageMeta({ layout: 'app', middleware: 'auth' })
 const { data: schedule } = await useFetch<Schedule>('/api/schedule')
 
 type Phase = 'idle' | 'squeeze' | 'relax' | 'rest' | 'done'
+type Kind = 'long' | 'short'
 const phase = ref<Phase>('idle')
+const kind = ref<Kind>('long')
 const remaining = ref(0)
 const rep = ref(0)
 const set = ref(1)
@@ -19,12 +21,21 @@ const cfg = computed(
   () =>
     schedule.value ?? {
       times: [],
-      squeezeSeconds: 5,
-      relaxSeconds: 5,
-      reps: 10,
-      sets: 3,
-      restSeconds: 30,
+      long: {
+        squeezeSeconds: 10,
+        relaxSeconds: 4,
+        reps: 10,
+        sets: 3,
+        restSeconds: 30,
+      },
+      short: { reps: 10 },
     },
+)
+
+const current = computed(() =>
+  kind.value === 'long'
+    ? cfg.value.long
+    : { reps: cfg.value.short.reps, squeezeSeconds: 1, relaxSeconds: 1, sets: 1, restSeconds: 0 },
 )
 
 let timer: ReturnType<typeof setInterval> | null = null
@@ -50,28 +61,36 @@ function tick() {
   if (remaining.value > 0) return
   if (phase.value === 'squeeze') {
     totalRepsDone.value++
-    if (rep.value >= cfg.value.reps) {
-      if (set.value >= cfg.value.sets) {
-        stopTimer()
-        phase.value = 'done'
-        saveLog()
+    const c = current.value
+    if (rep.value >= c.reps) {
+      if (kind.value === 'long' && set.value >= c.sets) {
+        kind.value = 'short'
+        rep.value = 1
+        phase.value = 'squeeze'
+        remaining.value = current.value.squeezeSeconds
         return
       }
-      set.value++
-      rep.value = 1
-      phase.value = 'rest'
-      remaining.value = cfg.value.restSeconds
-    } else {
-      rep.value++
-      phase.value = 'relax'
-      remaining.value = cfg.value.relaxSeconds
+      if (kind.value === 'long') {
+        set.value++
+        rep.value = 1
+        phase.value = 'rest'
+        remaining.value = c.restSeconds
+        return
+      }
+      stopTimer()
+      phase.value = 'done'
+      saveLog()
+      return
     }
+    rep.value++
+    phase.value = 'relax'
+    remaining.value = c.relaxSeconds
   } else if (phase.value === 'relax') {
     phase.value = 'squeeze'
-    remaining.value = cfg.value.squeezeSeconds
+    remaining.value = current.value.squeezeSeconds
   } else if (phase.value === 'rest') {
     phase.value = 'squeeze'
-    remaining.value = cfg.value.squeezeSeconds
+    remaining.value = current.value.squeezeSeconds
   }
 }
 
@@ -84,11 +103,12 @@ function stopTimer() {
 
 function start() {
   phase.value = 'squeeze'
+  kind.value = 'long'
   rep.value = 1
   set.value = 1
   totalRepsDone.value = 0
   startedAt.value = Date.now()
-  remaining.value = cfg.value.squeezeSeconds
+  remaining.value = cfg.value.long.squeezeSeconds
   savedMessage.value = ''
   stopTimer()
   timer = setInterval(tick, 1000)
@@ -106,6 +126,7 @@ function abort() {
 
 function reset() {
   phase.value = 'idle'
+  kind.value = 'long'
   rep.value = 0
   set.value = 1
   totalRepsDone.value = 0
@@ -122,8 +143,8 @@ async function saveLog() {
         durationSeconds: startedAt.value ? Math.round((Date.now() - startedAt.value) / 1000) : 0,
         repsDone: totalRepsDone.value,
         setsDone: set.value,
-        squeezeSeconds: cfg.value.squeezeSeconds,
-        relaxSeconds: cfg.value.relaxSeconds,
+        squeezeSeconds: cfg.value.long.squeezeSeconds,
+        relaxSeconds: cfg.value.long.relaxSeconds,
       },
     })
     savedMessage.value = 'Saved to your history!'
@@ -138,7 +159,7 @@ onUnmounted(stopTimer)
 
 const progress = computed(() => {
   if (phase.value === 'idle') return 0
-  const total = cfg.value.reps * cfg.value.sets
+  const total = cfg.value.long.reps * cfg.value.long.sets + cfg.value.short.reps
   return Math.round((totalRepsDone.value / total) * 100)
 })
 </script>
@@ -159,14 +180,18 @@ const progress = computed(() => {
         <h2 class="text-2xl font-bold" :class="phaseColor[phase]">{{ phaseLabel[phase] }}</h2>
 
         <p v-if="phase === 'idle'" class="text-base-content/70">
-          {{ cfg.reps }} squeezes × {{ cfg.squeezeSeconds }}s, {{ cfg.sets }} sets,
-          {{ cfg.relaxSeconds }}s relax between reps.
+          {{ cfg.long.reps }} × {{ cfg.long.squeezeSeconds }}s long squeezes in
+          {{ cfg.long.sets }} sets ({{ cfg.long.relaxSeconds }}s relax between reps), then
+          {{ cfg.short.reps }} quick squeezes.
         </p>
         <p v-else-if="phase === 'done'" class="text-base-content/70">
-          {{ totalRepsDone }} reps across {{ set }} sets. {{ savedMessage }}
+          {{ totalRepsDone }} reps done. {{ savedMessage }}
         </p>
         <p v-else class="text-base-content/70">
-          Rep {{ rep }} of {{ cfg.reps }} · Set {{ set }} of {{ cfg.sets }}
+          <template v-if="kind === 'long'">
+            Long · Rep {{ rep }} of {{ cfg.long.reps }} · Set {{ set }} of {{ cfg.long.sets }}
+          </template>
+          <template v-else> Quick · {{ rep }} of {{ cfg.short.reps }} </template>
         </p>
 
         <div class="mt-4 flex w-full gap-3">
@@ -187,6 +212,7 @@ const progress = computed(() => {
         <h3 class="font-semibold">How to</h3>
         <ul class="list-inside list-disc text-sm text-base-content/70">
           <li>Tighten your pelvic floor muscles when the timer says squeeze.</li>
+          <li>Hold for the full squeeze time on long exercises, quick pulses on short ones.</li>
           <li>Keep breathing normally, don't hold your breath.</li>
           <li>Fully relax between squeezes — the rest is part of the exercise.</li>
         </ul>

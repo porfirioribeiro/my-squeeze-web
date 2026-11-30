@@ -6,11 +6,12 @@ definePageMeta({ layout: 'app', middleware: 'auth' })
 const { data: initial } = await useFetch<Schedule>('/api/schedule')
 
 const times = ref<string[]>([...(initial.value?.times ?? [])])
-const squeezeSeconds = ref(initial.value?.squeezeSeconds ?? 5)
-const relaxSeconds = ref(initial.value?.relaxSeconds ?? 5)
-const reps = ref(initial.value?.reps ?? 10)
-const sets = ref(initial.value?.sets ?? 3)
-const restSeconds = ref(initial.value?.restSeconds ?? 30)
+const longSqueezeSeconds = ref(initial.value?.long.squeezeSeconds ?? 10)
+const longRelaxSeconds = ref(initial.value?.long.relaxSeconds ?? 4)
+const longReps = ref(initial.value?.long.reps ?? 10)
+const longSets = ref(initial.value?.long.sets ?? 3)
+const longRestSeconds = ref(initial.value?.long.restSeconds ?? 30)
+const shortReps = ref(initial.value?.short.reps ?? 10)
 
 const saving = ref(false)
 const saved = ref(false)
@@ -36,11 +37,16 @@ async function save() {
       method: 'PUT',
       body: {
         times: times.value,
-        squeezeSeconds: squeezeSeconds.value,
-        relaxSeconds: relaxSeconds.value,
-        reps: reps.value,
-        sets: sets.value,
-        restSeconds: restSeconds.value,
+        long: {
+          squeezeSeconds: longSqueezeSeconds.value,
+          relaxSeconds: longRelaxSeconds.value,
+          reps: longReps.value,
+          sets: longSets.value,
+          restSeconds: longRestSeconds.value,
+        },
+        short: {
+          reps: shortReps.value,
+        },
       },
     })
     times.value = updated.times
@@ -57,7 +63,7 @@ async function save() {
   <div class="flex flex-col gap-6">
     <div class="card bg-base-100 shadow-sm">
       <div class="card-body gap-4">
-        <h2 class="card-title">Daily schedule</h2>
+        <h2 class="card-title">Exercise plan</h2>
 
         <div class="flex flex-col gap-2">
           <span class="text-sm font-medium">Session times</span>
@@ -75,12 +81,12 @@ async function save() {
           </button>
         </div>
 
-        <div class="divider my-1">Exercise</div>
+        <div class="divider my-1">Long (slow) exercises</div>
 
         <fieldset class="fieldset">
-          <legend class="fieldset-legend">Squeeze: {{ squeezeSeconds }}s</legend>
+          <legend class="fieldset-legend">Squeeze: {{ longSqueezeSeconds }}s</legend>
           <input
-            v-model.number="squeezeSeconds"
+            v-model.number="longSqueezeSeconds"
             type="range"
             min="2"
             max="60"
@@ -88,9 +94,9 @@ async function save() {
           />
         </fieldset>
         <fieldset class="fieldset">
-          <legend class="fieldset-legend">Relax between reps: {{ relaxSeconds }}s</legend>
+          <legend class="fieldset-legend">Relax between reps: {{ longRelaxSeconds }}s</legend>
           <input
-            v-model.number="relaxSeconds"
+            v-model.number="longRelaxSeconds"
             type="range"
             min="2"
             max="60"
@@ -98,17 +104,29 @@ async function save() {
           />
         </fieldset>
         <fieldset class="fieldset">
-          <legend class="fieldset-legend">Reps per set: {{ reps }}</legend>
-          <input v-model.number="reps" type="range" min="1" max="50" class="range range-primary" />
-        </fieldset>
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend">Sets: {{ sets }}</legend>
-          <input v-model.number="sets" type="range" min="1" max="10" class="range range-primary" />
-        </fieldset>
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend">Rest between sets: {{ restSeconds }}s</legend>
+          <legend class="fieldset-legend">Reps per set: {{ longReps }}</legend>
           <input
-            v-model.number="restSeconds"
+            v-model.number="longReps"
+            type="range"
+            min="1"
+            max="50"
+            class="range range-primary"
+          />
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Sets: {{ longSets }}</legend>
+          <input
+            v-model.number="longSets"
+            type="range"
+            min="1"
+            max="10"
+            class="range range-primary"
+          />
+        </fieldset>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Rest between sets: {{ longRestSeconds }}s</legend>
+          <input
+            v-model.number="longRestSeconds"
             type="range"
             min="5"
             max="300"
@@ -116,12 +134,25 @@ async function save() {
           />
         </fieldset>
 
-        <div v-if="saved" class="alert alert-success text-sm">Schedule saved!</div>
+        <div class="divider my-1">Short (quick) exercises</div>
+
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Quick squeezes: {{ shortReps }}</legend>
+          <input
+            v-model.number="shortReps"
+            type="range"
+            min="1"
+            max="50"
+            class="range range-primary"
+          />
+        </fieldset>
+
+        <div v-if="saved" class="alert alert-success text-sm">Plan saved!</div>
         <div v-if="error" class="alert alert-error text-sm">{{ error }}</div>
 
         <button class="btn btn-primary btn-lg" :disabled="saving" @click="save()">
           <span v-if="saving" class="loading loading-spinner" />
-          Save schedule
+          Save plan
         </button>
       </div>
     </div>
