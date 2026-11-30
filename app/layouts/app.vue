@@ -10,6 +10,7 @@ const navItems = computed(() => [
   { to: '/exercise', label: 'Exercise', icon: '💪' },
   { to: '/schedule', label: 'Schedule', icon: '📅' },
   { to: '/history', label: 'History', icon: '📊' },
+  { to: '/settings', label: 'Settings', icon: '⚙️' },
 ])
 </script>
 
