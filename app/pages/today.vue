@@ -7,7 +7,9 @@ const { data: schedule } = await useFetch<Schedule>('/api/schedule')
 const { data: logsData, refresh } = await useFetch<{ logs: ExerciseLog[] }>('/api/exercise-logs')
 
 const todayLogs = computed(() =>
-  (logsData.value?.logs ?? []).filter(l => l.startedAt.slice(0, 10) === new Date().toISOString().slice(0, 10)),
+  (logsData.value?.logs ?? []).filter(
+    (l) => l.startedAt.slice(0, 10) === new Date().toISOString().slice(0, 10),
+  ),
 )
 
 function doneForTime(time: string): boolean {
@@ -33,9 +35,7 @@ function fmtDuration(s: number): string {
       <div class="card-body items-center text-center">
         <h2 class="card-title">Today</h2>
         <progress class="progress progress-primary w-full" :value="doneCount" :max="goal || 1" />
-        <p class="text-base-content/70">
-          {{ doneCount }} of {{ goal }} sessions done
-        </p>
+        <p class="text-base-content/70">{{ doneCount }} of {{ goal }} sessions done</p>
         <NuxtLink to="/exercise" class="btn btn-primary btn-lg btn-block mt-2">
           💪 Start session
         </NuxtLink>

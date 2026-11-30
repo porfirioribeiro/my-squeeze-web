@@ -8,7 +8,7 @@ const { data } = await useFetch<{ logs: ExerciseLog[] }>('/api/exercise-logs')
 const logs = computed(() => data.value?.logs ?? [])
 const totalReps = computed(() => logs.value.reduce((sum, l) => sum + l.repsDone, 0))
 const streak = computed(() => {
-  const days = new Set(logs.value.map(l => l.startedAt.slice(0, 10)))
+  const days = new Set(logs.value.map((l) => l.startedAt.slice(0, 10)))
   let count = 0
   const d = new Date()
   while (days.has(d.toISOString().slice(0, 10))) {
@@ -53,7 +53,9 @@ function fmtDuration(s: number): string {
           class="flex items-center justify-between rounded-lg bg-base-200 px-4 py-3 text-sm"
         >
           <div>
-            <div class="font-medium">{{ log.startedAt.slice(0, 10) }} {{ log.startedAt.slice(11, 16) }}</div>
+            <div class="font-medium">
+              {{ log.startedAt.slice(0, 10) }} {{ log.startedAt.slice(11, 16) }}
+            </div>
             <div class="text-base-content/70">
               {{ log.repsDone }} reps · {{ log.setsDone }} sets · {{ log.squeezeSeconds }}s squeezes
             </div>

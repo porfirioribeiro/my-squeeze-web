@@ -15,9 +15,17 @@ const startedAt = ref<number | null>(null)
 const saving = ref(false)
 const savedMessage = ref('')
 
-const cfg = computed(() => schedule.value ?? {
-  times: [], squeezeSeconds: 5, relaxSeconds: 5, reps: 10, sets: 3, restSeconds: 30,
-})
+const cfg = computed(
+  () =>
+    schedule.value ?? {
+      times: [],
+      squeezeSeconds: 5,
+      relaxSeconds: 5,
+      reps: 10,
+      sets: 3,
+      restSeconds: 30,
+    },
+)
 
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -53,18 +61,15 @@ function tick() {
       rep.value = 1
       phase.value = 'rest'
       remaining.value = cfg.value.restSeconds
-    }
-    else {
+    } else {
       rep.value++
       phase.value = 'relax'
       remaining.value = cfg.value.relaxSeconds
     }
-  }
-  else if (phase.value === 'relax') {
+  } else if (phase.value === 'relax') {
     phase.value = 'squeeze'
     remaining.value = cfg.value.squeezeSeconds
-  }
-  else if (phase.value === 'rest') {
+  } else if (phase.value === 'rest') {
     phase.value = 'squeeze'
     remaining.value = cfg.value.squeezeSeconds
   }
@@ -94,8 +99,7 @@ function abort() {
   if (startedAt.value && totalRepsDone.value > 0) {
     phase.value = 'done'
     saveLog()
-  }
-  else {
+  } else {
     reset()
   }
 }
@@ -123,11 +127,9 @@ async function saveLog() {
       },
     })
     savedMessage.value = 'Saved to your history!'
-  }
-  catch {
+  } catch {
     savedMessage.value = 'Could not save the session, sorry.'
-  }
-  finally {
+  } finally {
     saving.value = false
   }
 }
@@ -145,7 +147,11 @@ const progress = computed(() => {
   <div class="flex flex-col gap-6">
     <div class="card bg-base-100 shadow-sm">
       <div class="card-body items-center text-center">
-        <div class="radial-progress text-primary" :style="{ '--value': progress }" role="progressbar">
+        <div
+          class="radial-progress text-primary"
+          :style="{ '--value': progress }"
+          role="progressbar"
+        >
           <span class="text-5xl font-bold tabular-nums" :class="phaseColor[phase]">
             {{ remaining > 0 ? remaining : '' }}
           </span>
@@ -171,9 +177,7 @@ const progress = computed(() => {
           >
             {{ phase === 'done' ? 'Go again' : 'Start' }}
           </button>
-          <button v-else class="btn btn-error btn-lg flex-1" @click="abort()">
-            Stop
-          </button>
+          <button v-else class="btn btn-error btn-lg flex-1" @click="abort()">Stop</button>
         </div>
       </div>
     </div>

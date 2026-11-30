@@ -9,19 +9,17 @@
   "preview_urls": true,
   "assets": {
     "directory": ".output/public",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "squeeze-db",
       "database_id": "bf7a728d-2b5c-4214-bb1a-4577b67fb4ee",
-      "migrations_dir": "server/database/migrations"
-    }
+      "migrations_dir": "server/database/migrations",
+    },
   ],
-  "routes": [
-    { "pattern": "squeeze.porfirio.dev", "custom_domain": true }
-  ],
+  "routes": [{ "pattern": "squeeze.porfirio.dev", "custom_domain": true }],
   // Previews do not inherit production settings. PR previews get an
   // isolated D1 database so they never touch production data.
   "previews": {
@@ -30,11 +28,11 @@
         "binding": "DB",
         "database_name": "squeeze-db-preview",
         "database_id": "2fd4abf9-eb2e-44a9-bf06-340c3db6ee6f",
-        "migrations_dir": "server/database/migrations"
-      }
-    ]
+        "migrations_dir": "server/database/migrations",
+      },
+    ],
   },
   "observability": {
-    "enabled": true
-  }
+    "enabled": true,
+  },
 }

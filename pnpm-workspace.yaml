@@ -1,0 +1,9 @@
+overrides:
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.3.8001
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+runtimeOnFail: ignore
+pmOnFail: ignore

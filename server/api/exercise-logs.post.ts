@@ -2,8 +2,11 @@ export default defineEventHandler(async (event) => {
   const db = useDB(event)
   const user = await requireUser(db, event)
   const body = await readBody<{
-    durationSeconds?: number, repsDone?: number, setsDone?: number,
-    squeezeSeconds?: number, relaxSeconds?: number,
+    durationSeconds?: number
+    repsDone?: number
+    setsDone?: number
+    squeezeSeconds?: number
+    relaxSeconds?: number
   }>(event)
 
   const clamp = (v: number | undefined, min: number, max: number) =>

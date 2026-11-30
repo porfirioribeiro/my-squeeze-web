@@ -1,5 +1,5 @@
 export default defineEventHandler(async (event) => {
-  const body = await readBody<{ email?: string, name?: string, password?: string }>(event)
+  const body = await readBody<{ email?: string; name?: string; password?: string }>(event)
   const email = body.email?.trim().toLowerCase()
   const name = body.name?.trim()
   const password = body.password ?? ''
@@ -17,7 +17,10 @@ export default defineEventHandler(async (event) => {
   const db = useDB(event)
   const existing = await db.prepare('SELECT id FROM users WHERE email = ?').bind(email).first()
   if (existing) {
-    throw createError({ statusCode: 409, statusMessage: 'An account with this email already exists' })
+    throw createError({
+      statusCode: 409,
+      statusMessage: 'An account with this email already exists',
+    })
   }
 
   const passwordHash = await hashPassword(password)

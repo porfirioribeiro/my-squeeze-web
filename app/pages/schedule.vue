@@ -45,11 +45,9 @@ async function save() {
     })
     times.value = updated.times
     saved.value = true
-  }
-  catch (e: any) {
+  } catch (e: any) {
     error.value = e?.statusMessage || 'Could not save schedule'
-  }
-  finally {
+  } finally {
     saving.value = false
   }
 }
@@ -63,17 +61,13 @@ async function save() {
 
         <div class="flex flex-col gap-2">
           <span class="text-sm font-medium">Session times</span>
-          <div
-            v-for="(time, i) in times"
-            :key="i"
-            class="flex items-center gap-2"
-          >
+          <div v-for="(time, i) in times" :key="i" class="flex items-center gap-2">
             <input
               :model-value="time"
               type="time"
               class="input flex-1"
               @update:model-value="times[i] = $event"
-            >
+            />
             <button class="btn btn-ghost btn-sm text-error" @click="removeTime(i)">✕</button>
           </div>
           <button class="btn btn-outline btn-sm" :disabled="times.length >= 12" @click="addTime()">
@@ -85,23 +79,41 @@ async function save() {
 
         <fieldset class="fieldset">
           <legend class="fieldset-legend">Squeeze: {{ squeezeSeconds }}s</legend>
-          <input v-model.number="squeezeSeconds" type="range" min="2" max="60" class="range range-primary">
+          <input
+            v-model.number="squeezeSeconds"
+            type="range"
+            min="2"
+            max="60"
+            class="range range-primary"
+          />
         </fieldset>
         <fieldset class="fieldset">
           <legend class="fieldset-legend">Relax between reps: {{ relaxSeconds }}s</legend>
-          <input v-model.number="relaxSeconds" type="range" min="2" max="60" class="range range-primary">
+          <input
+            v-model.number="relaxSeconds"
+            type="range"
+            min="2"
+            max="60"
+            class="range range-primary"
+          />
         </fieldset>
         <fieldset class="fieldset">
           <legend class="fieldset-legend">Reps per set: {{ reps }}</legend>
-          <input v-model.number="reps" type="range" min="1" max="50" class="range range-primary">
+          <input v-model.number="reps" type="range" min="1" max="50" class="range range-primary" />
         </fieldset>
         <fieldset class="fieldset">
           <legend class="fieldset-legend">Sets: {{ sets }}</legend>
-          <input v-model.number="sets" type="range" min="1" max="10" class="range range-primary">
+          <input v-model.number="sets" type="range" min="1" max="10" class="range range-primary" />
         </fieldset>
         <fieldset class="fieldset">
           <legend class="fieldset-legend">Rest between sets: {{ restSeconds }}s</legend>
-          <input v-model.number="restSeconds" type="range" min="5" max="300" class="range range-primary">
+          <input
+            v-model.number="restSeconds"
+            type="range"
+            min="5"
+            max="300"
+            class="range range-primary"
+          />
         </fieldset>
 
         <div v-if="saved" class="alert alert-success text-sm">Schedule saved!</div>

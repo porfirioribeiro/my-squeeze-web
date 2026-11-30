@@ -8,6 +8,9 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
+    "test": "vp test run --passWithNoTests",
     "deploy": "nuxt build && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply squeeze-db --local",
     "db:migrate": "wrangler d1 migrations apply squeeze-db --remote"
@@ -23,7 +26,9 @@
   "devDependencies": {
     "nitro-cloudflare-dev": "^0.2.2",
     "typescript": "^5.9.0",
+    "vite-plus": "^1.8.0",
     "vue-tsc": "^3.3.14",
     "wrangler": "^4.169.0"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }

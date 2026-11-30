@@ -15,7 +15,9 @@ const navItems = computed(() => [
 
 <template>
   <div class="flex min-h-dvh flex-col bg-base-200">
-    <header class="navbar bg-base-100 px-4 pt-[env(safe-area-inset-top)] text-base-content shadow-sm">
+    <header
+      class="navbar bg-base-100 px-4 pt-[env(safe-area-inset-top)] text-base-content shadow-sm"
+    >
       <div class="flex-1 font-bold">Squeeze</div>
       <div class="flex-none gap-2">
         <span class="text-sm opacity-70">{{ user?.name }}</span>

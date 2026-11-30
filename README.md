@@ -6,6 +6,8 @@ Guided Kegel squeeze exercises with a daily schedule, built mobile-first.
 
 Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailwind CSS 4](https://tailwindcss.com), and deployed to [Cloudflare Workers](https://developers.cloudflare.com/workers/) with a [D1](https://developers.cloudflare.com/d1/) database.
 
+The toolchain is [Vite+](https://viteplus.dev): `vite` is overridden to `@voidzero-dev/vite-plus-core` (Rolldown-powered Vite 8) in `pnpm-workspace.yaml`, so Nuxt dev/build run on the Vite+ core, and linting/formatting go through `vp check` (Oxfmt + Oxlint in one) and testing through `vp test` (Vitest), configured in `vite.config.ts`. No ESLint or Prettier. Packages are managed with [pnpm](https://pnpm.io) (pinned via the `packageManager` field + Corepack): `vp install` wraps `pnpm install`, and scripts run via `vpr <script>` (`vp run`) with caching. The Node.js version is pinned in `.nvmrc` to `24.22.1` — the LTS version Cloudflare's Workers Builds image ships by default (it preinstalls 22.23.4 and 24.22.1). Locally the global Vite+ CLI manages it (`vp env` shims read `.nvmrc` and auto-install the version; change it with `vp env pin --target nvmrc <version>`), and Workers Builds reads `.nvmrc` automatically, so local and CI builds use the exact same Node version.
+
 ## Features
 
 - **Email/password auth** — PBKDF2-hashed passwords (Web Crypto), D1-backed sessions, httpOnly cookies. No third-party auth dependency.
@@ -16,9 +18,14 @@ Built with [Nuxt 4](https://nuxt.com), [DaisyUI 5](https://daisyui.com) + [Tailw
 ## Local development
 
 ```bash
-npm install
-npm run db:migrate:local   # apply D1 migrations to the local dev database
-npm run dev                # http://localhost:3000
+corepack enable            # once per machine: activates the pinned pnpm
+vp install                 # wraps `pnpm install`
+vpr db:migrate:local       # apply D1 migrations to the local dev database (vpr = vp run)
+vpr dev                    # http://localhost:3000
+vpr check                  # vp check: Oxfmt + Oxlint in one command
+vpr check:fix              # vp check --fix: format + lint autofix
+vpr test                   # vp test (Vitest)
+vpr typecheck              # vue-tsc via nuxt typecheck
 ```
 
 Local Cloudflare bindings (D1) are emulated by [`nitro-cloudflare-dev`](https://www.npmjs.com/package/nitro-cloudflare-dev) via the Wrangler platform proxy, using the bindings in `wrangler.jsonc`.
@@ -33,8 +40,8 @@ Deploys are handled by [Workers Builds](https://developers.cloudflare.com/worker
 Manual deploys from a machine with `CLOUDFLARE_API_TOKEN` (or `wrangler login`) are still possible:
 
 ```bash
-npm run db:migrate   # apply migrations to the remote D1 database
-npm run deploy       # nuxt build + wrangler deploy
+vpr db:migrate   # apply migrations to the remote D1 database
+vpr deploy       # nuxt build + wrangler deploy
 ```
 
 ## Project structure
@@ -43,4 +50,7 @@ npm run deploy       # nuxt build + wrangler deploy
 - `server/api/` — API routes (`auth`, `schedule`, `exercise-logs`)
 - `server/database/migrations/` — D1 migrations
 - `server/utils/` — D1 access + auth helpers
+- `vite.config.ts` — Vite+ config (`lint`/`fmt`/`staged` blocks for `vp`)
+- `.nvmrc` — Node.js 24.22.1 pin (read by `vp env` and by Cloudflare Workers Builds)
+- `pnpm-workspace.yaml` — pnpm config: `vite` override to the Vite+ core, `allowBuilds`, `runtimeOnFail`/`pmOnFail`
 - `wrangler.jsonc` — Cloudflare Workers config (D1 binding, custom domain)
