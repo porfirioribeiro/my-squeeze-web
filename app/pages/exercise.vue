@@ -4,6 +4,7 @@ import type { Schedule } from '~/types/schedule'
 definePageMeta({ layout: 'app', middleware: 'auth' })
 
 const { data: schedule } = await useFetch<Schedule>('/api/schedule')
+const feedback = useExerciseFeedback()
 
 type Phase = 'idle' | 'squeeze' | 'relax' | 'rest' | 'done'
 type Kind = 'long' | 'short'
@@ -68,6 +69,7 @@ function tick() {
         rep.value = 1
         phase.value = 'squeeze'
         remaining.value = current.value.squeezeSeconds
+        feedback.squeeze()
         return
       }
       if (kind.value === 'long') {
@@ -75,22 +77,27 @@ function tick() {
         rep.value = 1
         phase.value = 'rest'
         remaining.value = c.restSeconds
+        feedback.rest()
         return
       }
       stopTimer()
       phase.value = 'done'
+      feedback.done()
       saveLog()
       return
     }
     rep.value++
     phase.value = 'relax'
     remaining.value = c.relaxSeconds
+    feedback.relax()
   } else if (phase.value === 'relax') {
     phase.value = 'squeeze'
     remaining.value = current.value.squeezeSeconds
+    feedback.squeeze()
   } else if (phase.value === 'rest') {
     phase.value = 'squeeze'
     remaining.value = current.value.squeezeSeconds
+    feedback.squeeze()
   }
 }
 
@@ -102,6 +109,7 @@ function stopTimer() {
 }
 
 function start() {
+  feedback.started()
   phase.value = 'squeeze'
   kind.value = 'long'
   rep.value = 1
@@ -116,6 +124,7 @@ function start() {
 
 function abort() {
   stopTimer()
+  feedback.stopped()
   if (startedAt.value && totalRepsDone.value > 0) {
     phase.value = 'done'
     saveLog()

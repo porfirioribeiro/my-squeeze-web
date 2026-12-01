@@ -9,9 +9,30 @@ export function useAuth() {
   const fetched = useState<boolean>('auth:fetched', () => false)
 
   async function fetchUser() {
-    const { data } = await useFetch<{ user: AuthUser | null }>('/api/auth/me', { key: 'auth:me' })
-    user.value = data.value?.user ?? null
-    fetched.value = true
+    try {
+      const { user: me } = await $fetch<{ user: AuthUser | null }>('/api/auth/me')
+      user.value = me
+    } catch {
+      user.value = null
+    } finally {
+      fetched.value = true
+    }
+  }
+
+  async function login(email: string, password: string) {
+    await $fetch('/api/auth/login', {
+      method: 'POST',
+      body: { email, password },
+    })
+    await fetchUser()
+  }
+
+  async function register(name: string, email: string, password: string) {
+    await $fetch('/api/auth/register', {
+      method: 'POST',
+      body: { name, email, password },
+    })
+    await fetchUser()
   }
 
   async function logout() {
@@ -20,5 +41,5 @@ export function useAuth() {
     await navigateTo('/login')
   }
 
-  return { user, fetched, fetchUser, logout }
+  return { user, fetched, fetchUser, login, register, logout }
 }

@@ -1,9 +1,9 @@
-export default defineNuxtRouteMiddleware(async () => {
+export default defineNuxtRouteMiddleware(async (to) => {
   const { user, fetched, fetchUser } = useAuth()
   if (!fetched.value) {
     await fetchUser()
   }
   if (!user.value) {
-    return navigateTo('/login')
+    return navigateTo({ path: '/login', query: { redirect: to.fullPath } }, { replace: true })
   }
 })
